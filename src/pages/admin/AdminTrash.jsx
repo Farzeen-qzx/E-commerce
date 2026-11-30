@@ -188,7 +188,6 @@ function AdminTrash() {
           <table className="w-full min-w-[750px] text-left">
             <thead className="bg-gray-100">
               <tr>
-                <th className="p-4">ID</th>
                 <th className="p-4">Product</th>
                 <th className="p-4">Brand</th>
                 <th className="p-4">Category</th>
@@ -200,7 +199,7 @@ function AdminTrash() {
             <tbody>
               {trashedProducts.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="text-center p-12">
+                  <td colSpan="5" className="text-center p-12">
                     <h3 className="text-xl font-semibold text-gray-700">
                       Trash is Empty
                     </h3>
@@ -214,8 +213,6 @@ function AdminTrash() {
                 trashedProducts.map(function (item) {
                   return (
                     <tr key={item.id} className="border-t">
-                      <td className="p-4">{item.id}</td>
-
                       <td className="p-4 font-medium">{item.name}</td>
 
                       <td className="p-4">{item.brand}</td>
