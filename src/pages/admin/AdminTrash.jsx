@@ -8,8 +8,6 @@ import {
   deleteAdminProduct,
 } from "../../services/adminProductService";
 
-import AdminSidebar from "../../components/admin/AdminSidebar";
-
 function AdminTrash() {
   const queryClient = useQueryClient();
 
@@ -137,19 +135,17 @@ function AdminTrash() {
 
   // Loading
   if (isPending) {
-    return <p className="p-8">Loading Trash...</p>;
+    return <p>Loading Trash...</p>;
   }
 
   // Error
   if (isError) {
-    return <p className="p-8 text-red-600">Failed to load Trash.</p>;
+    return <p className="text-red-600">Failed to load Trash.</p>;
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
-      <AdminSidebar />
-
-      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-100">
+      <div className="min-w-0">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div>

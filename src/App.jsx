@@ -28,6 +28,7 @@ import AdminOrders from "./pages/admin/AdminOrders";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminProtectedRoute from "./components/admin/AdminProtectedRoute";
+import AdminLayout from "./components/admin/AdminLayout";
 import Footer from "./components/Footer";
 
 function App() {
@@ -60,7 +61,6 @@ function App() {
 
   return (
     <>
-      {/* React Hot Toast */}
       <Toaster
         position="top-right"
         toastOptions={{
@@ -133,60 +133,25 @@ function App() {
         {/* Admin Routes */}
 
         <Route
-          path="/admin/dashboard"
+          path="/admin"
           element={
             <AdminProtectedRoute>
-              <Dashboard />
+              <AdminLayout />
             </AdminProtectedRoute>
           }
-        />
+        >
+          <Route path="dashboard" element={<Dashboard />} />
 
-        {/* Admin Products */}
-        <Route
-          path="/admin/products"
-          element={
-            <AdminProtectedRoute>
-              <AdminProducts />
-            </AdminProtectedRoute>
-          }
-        />
+          <Route path="products" element={<AdminProducts />} />
 
-        {/* Admin Product Details */}
-        <Route
-          path="/admin/products/:id"
-          element={
-            <AdminProtectedRoute>
-              <AdminProductDetails />
-            </AdminProtectedRoute>
-          }
-        />
+          <Route path="products/:id" element={<AdminProductDetails />} />
 
-        <Route
-          path="/admin/trash"
-          element={
-            <AdminProtectedRoute>
-              <AdminTrash />
-            </AdminProtectedRoute>
-          }
-        />
+          <Route path="trash" element={<AdminTrash />} />
 
-        <Route
-          path="/admin/users"
-          element={
-            <AdminProtectedRoute>
-              <AdminUsers />
-            </AdminProtectedRoute>
-          }
-        />
+          <Route path="users" element={<AdminUsers />} />
 
-        <Route
-          path="/admin/orders"
-          element={
-            <AdminProtectedRoute>
-              <AdminOrders />
-            </AdminProtectedRoute>
-          }
-        />
+          <Route path="orders" element={<AdminOrders />} />
+        </Route>
       </Routes>
 
       {!isAdminRoute && <Footer />}

@@ -7,8 +7,6 @@ import {
   updateUserStatus,
 } from "../../services/adminUserService";
 
-import AdminSidebar from "../../components/admin/AdminSidebar";
-
 function AdminUsers() {
   const queryClient = useQueryClient();
 
@@ -40,7 +38,6 @@ function AdminUsers() {
   function handleStatus(item) {
     statusMutation.mutate({
       id: item.id,
-
       isBlocked: !item.isBlocked,
     });
   }
@@ -70,12 +67,9 @@ function AdminUsers() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
-      <AdminSidebar />
-
-      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-100">
+      <div className="min-w-0">
         {/* Header */}
-
         <div className="mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold">Manage Users</h1>
 
@@ -85,7 +79,6 @@ function AdminUsers() {
         </div>
 
         {/* Search */}
-
         <div className="bg-white p-4 sm:p-5 rounded-xl shadow mb-6">
           <input
             type="text"
@@ -97,7 +90,6 @@ function AdminUsers() {
         </div>
 
         {/* Mutation Error */}
-
         {statusMutation.isError && (
           <p className="text-red-600 mb-4">
             Failed to update user status. Please try again.
@@ -105,19 +97,14 @@ function AdminUsers() {
         )}
 
         {/* Users Table */}
-
         <div className="bg-white rounded-xl shadow overflow-x-auto">
           <table className="w-full min-w-[650px] text-left">
             <thead className="bg-gray-100">
               <tr>
                 <th className="p-4">ID</th>
-
                 <th className="p-4">Name</th>
-
                 <th className="p-4">Email</th>
-
                 <th className="p-4">Status</th>
-
                 <th className="p-4">Action</th>
               </tr>
             </thead>
@@ -195,7 +182,6 @@ function AdminUsers() {
         </div>
 
         {/* Total Users */}
-
         <div className="mt-5 text-gray-600">Total Users: {users.length}</div>
       </div>
     </div>

@@ -2,21 +2,24 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
+
 import {
   getAdminProducts,
   addAdminProduct,
   updateAdminProduct,
   deleteAdminProduct,
 } from "../../services/adminProductService";
-import AdminSidebar from "../../components/admin/AdminSidebar";
 
 function AdminProducts() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+
   const [showForm, setShowForm] = useState(false);
   const [editId, setEditId] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+
   const productsPerPage = 5;
+
   const initialProduct = {
     name: "",
     brand: "",
@@ -27,6 +30,7 @@ function AdminProducts() {
     imageKey: "",
     description: "",
   };
+
   const [product, setProduct] = useState(initialProduct);
 
   // Fetch Products
@@ -220,7 +224,6 @@ function AdminProducts() {
   // Pagination Calculations
   const totalPages = Math.ceil(products.length / productsPerPage);
 
-  // Calculate Valid Current Page
   const validCurrentPage =
     totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
 
@@ -240,10 +243,8 @@ function AdminProducts() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
-      <AdminSidebar />
-
-      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-100">
+      <div className="min-w-0">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold">Manage Products</h1>
@@ -256,133 +257,161 @@ function AdminProducts() {
           </button>
         </div>
 
-        {/* Product Form */}
+        {/* Modal Form */}
         {showForm && (
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white p-4 sm:p-6 rounded-xl shadow mb-8"
+          <div
+            className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+            onClick={resetForm}
           >
-            <h2 className="text-xl font-bold mb-5">
-              {editId !== null ? "Edit Product" : "Add New Product"}
-            </h2>
+            <div
+              className="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl shadow-xl p-5 sm:p-7"
+              onClick={function (event) {
+                event.stopPropagation();
+              }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="product-form-title"
+            >
+              {/* Modal Header */}
+              <div className="flex justify-between items-center mb-6">
+                <h2
+                  id="product-form-title"
+                  className="text-xl sm:text-2xl font-bold"
+                >
+                  {editId !== null ? "Edit Product" : "Add New Product"}
+                </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input
-                type="text"
-                name="name"
-                placeholder="Product Name"
-                value={product.name}
-                onChange={handleChange}
-                required
-                className="border p-3 rounded-lg w-full"
-              />
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  className="text-gray-500 hover:text-red-600 text-2xl font-bold"
+                  aria-label="Close form"
+                >
+                  &times;
+                </button>
+              </div>
 
-              <input
-                type="text"
-                name="brand"
-                placeholder="Brand"
-                value={product.brand}
-                onChange={handleChange}
-                required
-                className="border p-3 rounded-lg w-full"
-              />
+              {/* Product Form */}
+              <form onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Product Name"
+                    value={product.name}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full"
+                  />
 
-              <input
-                type="text"
-                name="category"
-                placeholder="Category"
-                value={product.category}
-                onChange={handleChange}
-                required
-                className="border p-3 rounded-lg w-full"
-              />
+                  <input
+                    type="text"
+                    name="brand"
+                    placeholder="Brand"
+                    value={product.brand}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full"
+                  />
 
-              <input
-                type="number"
-                name="price"
-                placeholder="Price"
-                value={product.price}
-                onChange={handleChange}
-                min="0"
-                required
-                className="border p-3 rounded-lg w-full"
-              />
+                  <input
+                    type="text"
+                    name="category"
+                    placeholder="Category"
+                    value={product.category}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full"
+                  />
 
-              <input
-                type="number"
-                name="stock"
-                placeholder="Stock"
-                value={product.stock}
-                onChange={handleChange}
-                min="0"
-                required
-                className="border p-3 rounded-lg w-full"
-              />
+                  <input
+                    type="number"
+                    name="price"
+                    placeholder="Price"
+                    value={product.price}
+                    onChange={handleChange}
+                    min="0"
+                    required
+                    className="border p-3 rounded-lg w-full"
+                  />
 
-              <input
-                type="number"
-                name="rating"
-                placeholder="Rating"
-                value={product.rating}
-                onChange={handleChange}
-                min="0"
-                max="5"
-                step="0.1"
-                required
-                className="border p-3 rounded-lg w-full"
-              />
+                  <input
+                    type="number"
+                    name="stock"
+                    placeholder="Stock"
+                    value={product.stock}
+                    onChange={handleChange}
+                    min="0"
+                    required
+                    className="border p-3 rounded-lg w-full"
+                  />
 
-              <input
-                type="text"
-                name="imageKey"
-                placeholder="Image Key"
-                value={product.imageKey}
-                onChange={handleChange}
-                required
-                className="border p-3 rounded-lg w-full sm:col-span-2"
-              />
+                  <input
+                    type="number"
+                    name="rating"
+                    placeholder="Rating"
+                    value={product.rating}
+                    onChange={handleChange}
+                    min="0"
+                    max="5"
+                    step="0.1"
+                    required
+                    className="border p-3 rounded-lg w-full"
+                  />
 
-              <textarea
-                name="description"
-                placeholder="Product Description"
-                value={product.description}
-                onChange={handleChange}
-                required
-                className="border p-3 rounded-lg w-full sm:col-span-2"
-                rows="4"
-              />
+                  <input
+                    type="text"
+                    name="imageKey"
+                    placeholder="Image Key"
+                    value={product.imageKey}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full sm:col-span-2"
+                  />
+
+                  <textarea
+                    name="description"
+                    placeholder="Product Description"
+                    value={product.description}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full sm:col-span-2"
+                    rows="4"
+                  />
+                </div>
+
+                {/* Form Buttons */}
+                <div className="flex flex-col sm:flex-row gap-3 mt-6">
+                  <button
+                    type="submit"
+                    disabled={isSaving}
+                    className="bg-green-800 text-white px-6 py-3 rounded-lg disabled:opacity-50"
+                  >
+                    {isSaving
+                      ? "Saving..."
+                      : editId !== null
+                        ? "Update Product"
+                        : "Save Product"}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="bg-gray-500 text-white px-6 py-3 rounded-lg"
+                  >
+                    Cancel
+                  </button>
+                </div>
+
+                {/* Form Errors */}
+                {(addMutation.isError || updateMutation.isError) && (
+                  <p className="text-red-600 mt-4">
+                    Failed to save product. Please try again.
+                  </p>
+                )}
+              </form>
             </div>
-
-            {/* Form Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 mt-5">
-              <button
-                type="submit"
-                disabled={isSaving}
-                className="bg-green-800 text-white px-6 py-3 rounded-lg disabled:opacity-50"
-              >
-                {isSaving
-                  ? "Saving..."
-                  : editId !== null
-                    ? "Update Product"
-                    : "Save Product"}
-              </button>
-
-              <button
-                type="button"
-                onClick={resetForm}
-                className="bg-gray-500 text-white px-6 py-3 rounded-lg"
-              >
-                Cancel
-              </button>
-            </div>
-
-            {/* Form Errors */}
-            {(addMutation.isError || updateMutation.isError) && (
-              <p className="text-red-600 mt-4">
-                Failed to save product. Please try again.
-              </p>
-            )}
-          </form>
+          </div>
         )}
 
         {/* Products Table */}
@@ -413,6 +442,7 @@ function AdminProducts() {
                     </p>
 
                     <button
+                      type="button"
                       onClick={handleAdd}
                       className="bg-green-800 text-white px-5 py-2 rounded-lg mt-4"
                     >

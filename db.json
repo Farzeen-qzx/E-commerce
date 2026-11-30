@@ -20,7 +20,7 @@
       "price": 599,
       "rating": 4.5,
       "imageKey": "Hikecap",
-      "stock": 12,
+      "stock": 11,
       "description": "A lightweight and comfortable hiking cap that protects your face from direct sunlight. Its breathable material makes it suitable for trekking, hiking and everyday outdoor activities."
     },
     {
@@ -178,9 +178,46 @@
       "isBlocked": false,
       "phone": "8086736116",
       "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh"
+    },
+    {
+      "fullName": "Farzeen qzx",
+      "email": "farzeenqzx@gmil.com",
+      "password": "123456789Aa@",
+      "id": "viErznwGHTI"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "userId": "0q9K49Cf3IA",
+      "customer": {
+        "fullName": "Farzeen qzx",
+        "email": "farzeenqzx@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "0q9K49Cf3IA",
+          "productId": "2",
+          "name": "Mountain Hiking Cap",
+          "category": "Hiking",
+          "price": 599,
+          "rating": 4.5,
+          "imageKey": "Hikecap",
+          "image": "/src/assets/frontHikecap.png",
+          "quantity": 1,
+          "id": "JLt34CeCvQY"
+        }
+      ],
+      "subtotal": 599,
+      "deliveryCharge": 99,
+      "total": 698,
+      "status": "Processing",
+      "createdAt": "2026-11-27T08:55:41.861Z",
+      "id": "9b8FO9EeLd8"
+    }
+  ],
   "cart": [],
   "wishlist": [],
   "admins": [

@@ -4,8 +4,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { getAdminOrders, updateOrderStatus } from "../../api/orderApi";
 
-import AdminSidebar from "../../components/admin/AdminSidebar";
-
 function AdminOrders() {
   const queryClient = useQueryClient();
 
@@ -44,12 +42,12 @@ function AdminOrders() {
 
   // Loading
   if (isPending) {
-    return <p className="p-6 lg:p-8">Loading orders...</p>;
+    return <p className="p-6">Loading orders...</p>;
   }
 
   // Error
   if (isError) {
-    return <p className="p-6 lg:p-8 text-red-600">Failed to load orders.</p>;
+    return <p className="p-6 text-red-600">Failed to load orders.</p>;
   }
 
   const orders = data || [];
@@ -113,10 +111,8 @@ function AdminOrders() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
-      <AdminSidebar />
-
-      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-100">
+      <div className="min-w-0">
         {/* Header */}
 
         <div className="mb-6">
