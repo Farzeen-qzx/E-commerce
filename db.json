@@ -8,7 +8,7 @@
       "price": 2499,
       "rating": 4.8,
       "imageKey": "TrekBackpack",
-      "stock": 12,
+      "stock": 11,
       "description": "A spacious and durable trekking backpack designed for long adventures. It features multiple compartments, comfortable shoulder straps and plenty of storage space for your trekking essentials.",
       "isDeleted": false
     },
@@ -20,7 +20,7 @@
       "price": 599,
       "rating": 4.5,
       "imageKey": "Hikecap",
-      "stock": 11,
+      "stock": 10,
       "description": "A lightweight and comfortable hiking cap that protects your face from direct sunlight. Its breathable material makes it suitable for trekking, hiking and everyday outdoor activities."
     },
     {
@@ -31,7 +31,7 @@
       "price": 3299,
       "rating": 4.9,
       "imageKey": "Trekshoe",
-      "stock": 12,
+      "stock": 11,
       "description": "Professional trekking shoes built for challenging outdoor trails. They provide excellent grip, ankle support and cushioning to help you walk comfortably on rocky and uneven surfaces.",
       "isDeleted": false
     },
@@ -43,7 +43,7 @@
       "price": 1899,
       "rating": 4.6,
       "imageKey": "Campmattress",
-      "stock": 12,
+      "stock": 10,
       "description": "A comfortable and portable camping mattress designed to provide better rest during outdoor trips. Its lightweight construction makes it easy to carry and suitable for camping adventures."
     },
     {
@@ -54,7 +54,7 @@
       "price": 4599,
       "rating": 4.8,
       "imageKey": "Camptent",
-      "stock": 12,
+      "stock": 10,
       "description": "A spacious waterproof camping tent designed to protect you from rain and wind. It offers a comfortable shelter for outdoor adventures and is easy to set up and carry."
     },
     {
@@ -65,7 +65,7 @@
       "price": 2799,
       "rating": 4.7,
       "imageKey": "Hikejacket",
-      "stock": 12,
+      "stock": 4,
       "description": "A versatile outdoor hiking jacket designed to provide comfort and protection during outdoor activities. Its practical design makes it suitable for cool weather, trekking and hiking."
     },
     {
@@ -87,7 +87,7 @@
       "price": 999,
       "rating": 4.5,
       "imageKey": "Camplantern",
-      "stock": 12,
+      "stock": 9,
       "description": "A portable camping lantern that provides convenient lighting during nighttime outdoor activities. Its compact design makes it easy to pack and useful for camping and emergency situations."
     },
     {
@@ -98,7 +98,7 @@
       "price": 1299,
       "rating": 4.6,
       "imageKey": "Trekpoles",
-      "stock": 12,
+      "stock": 10,
       "description": "Reliable trekking poles designed to improve balance and stability on uneven trails. They provide additional support while climbing hills, walking downhill and exploring difficult terrain."
     },
     {
@@ -120,7 +120,7 @@
       "price": 2199,
       "rating": 4.7,
       "imageKey": "Sleepbag",
-      "stock": 12,
+      "stock": 10,
       "description": "A comfortable camping sleeping bag designed to provide warmth and relaxation during overnight outdoor trips. Its portable design makes it easy to carry and store."
     },
     {
@@ -131,7 +131,7 @@
       "price": 499,
       "rating": 4.2,
       "imageKey": "Hikeshoe",
-      "stock": 12,
+      "stock": 10,
       "description": "Lightweight hiking shoes designed for everyday outdoor exploration. They offer a comfortable fit and practical grip for walking on trails and other outdoor surfaces."
     },
     {
@@ -184,6 +184,30 @@
       "email": "farzeenqzx@gmil.com",
       "password": "123456789Aa@",
       "id": "viErznwGHTI"
+    },
+    {
+      "fullName": "arun",
+      "email": "arun@gmail.com",
+      "password": "Arun@123",
+      "id": "sWIkmrkf38o"
+    },
+    {
+      "fullName": "Ramu",
+      "email": "ramu@gmail.com",
+      "password": "Ramu@123",
+      "id": "baBiLJoBsFQ"
+    },
+    {
+      "fullName": "Raman",
+      "email": "raman@gmail.com",
+      "password": "Raman@123",
+      "id": "DwryF0rETk4"
+    },
+    {
+      "fullName": "achu",
+      "email": "achu@gmail.com",
+      "password": "Achu@123",
+      "id": "HFiIYk4YfMM"
     }
   ],
   "orders": [
@@ -216,6 +240,270 @@
       "status": "Processing",
       "createdAt": "2026-11-27T08:55:41.861Z",
       "id": "9b8FO9EeLd8"
+    },
+    {
+      "userId": "sWIkmrkf38o",
+      "customer": {
+        "fullName": "arun",
+        "email": "arun@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "sWIkmrkf38o",
+          "productId": "2",
+          "name": "Mountain Hiking Cap",
+          "category": "Hiking",
+          "price": 599,
+          "rating": 4.5,
+          "imageKey": "Hikecap",
+          "image": "/src/assets/frontHikecap.png",
+          "quantity": 1,
+          "id": "YTv0yDbKtU0"
+        },
+        {
+          "userId": "sWIkmrkf38o",
+          "productId": "3",
+          "name": "Professional Trekking Shoes",
+          "category": "Trekking",
+          "price": 3299,
+          "rating": 4.9,
+          "imageKey": "Trekshoe",
+          "image": "/src/assets/frontTrekshoe.png",
+          "quantity": 1,
+          "id": "73fgA5JwmGw"
+        },
+        {
+          "userId": "sWIkmrkf38o",
+          "productId": "4",
+          "name": "Comfort Camping Mattress",
+          "category": "Camping",
+          "price": 1899,
+          "rating": 4.6,
+          "imageKey": "Campmattress",
+          "image": "/src/assets/frontCampmattress.png",
+          "quantity": 1,
+          "id": "LbHTRvoRdZc"
+        },
+        {
+          "userId": "sWIkmrkf38o",
+          "productId": "1",
+          "name": "Adventure Trekking Backpack",
+          "category": "Trekking",
+          "price": 2499,
+          "rating": 4.8,
+          "imageKey": "TrekBackpack",
+          "image": "/src/assets/frontTrekBackpack.png",
+          "quantity": 1,
+          "id": "4yZoy3j2i3Q"
+        }
+      ],
+      "subtotal": 8296,
+      "deliveryCharge": 0,
+      "total": 8296,
+      "status": "Pending",
+      "createdAt": "2026-11-30T05:44:43.927Z",
+      "id": "GeToOQGQJ6M"
+    },
+    {
+      "userId": "sWIkmrkf38o",
+      "customer": {
+        "fullName": "arun",
+        "email": "arun@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "sWIkmrkf38o",
+          "productId": "4",
+          "name": "Comfort Camping Mattress",
+          "category": "Camping",
+          "price": 1899,
+          "rating": 4.6,
+          "imageKey": "Campmattress",
+          "image": "/src/assets/frontCampmattress.png",
+          "quantity": 1,
+          "id": "QZ6jw7YDlGs"
+        },
+        {
+          "userId": "sWIkmrkf38o",
+          "productId": "6",
+          "name": "Outdoor Hiking Jacket",
+          "category": "Hiking",
+          "price": 2799,
+          "rating": 4.7,
+          "imageKey": "Hikejacket",
+          "image": "/src/assets/frontHikejacket.png",
+          "quantity": 1,
+          "id": "bGKeMiISO0o"
+        }
+      ],
+      "subtotal": 4698,
+      "deliveryCharge": 0,
+      "total": 4698,
+      "status": "Pending",
+      "createdAt": "2026-11-30T05:45:11.923Z",
+      "id": "HIUtjb5OuE4"
+    },
+    {
+      "userId": "baBiLJoBsFQ",
+      "customer": {
+        "fullName": "Ramu",
+        "email": "ramu@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "baBiLJoBsFQ",
+          "productId": "8",
+          "name": "Portable Camping Lantern",
+          "category": "Camping",
+          "price": 999,
+          "rating": 4.5,
+          "imageKey": "Camplantern",
+          "image": "/src/assets/frontCamplantern.png",
+          "quantity": 3,
+          "id": "HN7q2GOckpc"
+        },
+        {
+          "userId": "baBiLJoBsFQ",
+          "productId": "11",
+          "name": "Camping Sleeping Bag",
+          "category": "Camping",
+          "price": 2199,
+          "rating": 4.7,
+          "imageKey": "Sleepbag",
+          "image": "/src/assets/frontSleepbag.png",
+          "quantity": 2,
+          "id": "xOgEjGRgZd0"
+        }
+      ],
+      "subtotal": 7395,
+      "deliveryCharge": 0,
+      "total": 7395,
+      "status": "Pending",
+      "createdAt": "2026-11-30T05:46:36.950Z",
+      "id": "IpzQNpoZVXs"
+    },
+    {
+      "userId": "baBiLJoBsFQ",
+      "customer": {
+        "fullName": "Ramu",
+        "email": "ramu@gmail.com",
+        "phone": "78907890789",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "baBiLJoBsFQ",
+          "productId": "5",
+          "name": "Waterproof Camping Tent",
+          "category": "Camping",
+          "price": 4599,
+          "rating": 4.8,
+          "imageKey": "Camptent",
+          "image": "/src/assets/frontCamptent.png",
+          "quantity": 2,
+          "id": "L7MRF_BQQUU"
+        }
+      ],
+      "subtotal": 9198,
+      "deliveryCharge": 0,
+      "total": 9198,
+      "status": "Pending",
+      "createdAt": "2026-11-30T05:46:56.858Z",
+      "id": "BsV-NFICy6w"
+    },
+    {
+      "userId": "DwryF0rETk4",
+      "customer": {
+        "fullName": "Raman",
+        "email": "raman@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "DwryF0rETk4",
+          "productId": "9",
+          "name": "Trekking Hiking Poles",
+          "category": "Trekking",
+          "price": 1299,
+          "rating": 4.6,
+          "imageKey": "Trekpoles",
+          "image": "/src/assets/frontTrekpoles.png",
+          "quantity": 2,
+          "id": "rActTz6otWo"
+        },
+        {
+          "userId": "DwryF0rETk4",
+          "productId": "12",
+          "name": "Hiking Shoes",
+          "category": "Hiking",
+          "price": 499,
+          "rating": 4.2,
+          "imageKey": "Hikeshoe",
+          "image": "/src/assets/frontHikeshoe.png",
+          "quantity": 2,
+          "id": "pWgZ1nBzVTU"
+        },
+        {
+          "userId": "DwryF0rETk4",
+          "productId": "6",
+          "name": "Outdoor Hiking Jacket",
+          "category": "Hiking",
+          "price": 2799,
+          "rating": 4.7,
+          "imageKey": "Hikejacket",
+          "image": "/src/assets/frontHikejacket.png",
+          "quantity": 2,
+          "id": "EZuJzZYH7Iw"
+        }
+      ],
+      "subtotal": 9194,
+      "deliveryCharge": 0,
+      "total": 9194,
+      "status": "Pending",
+      "createdAt": "2026-11-30T05:48:13.401Z",
+      "id": "C_U0coeKug0"
+    },
+    {
+      "userId": "HFiIYk4YfMM",
+      "customer": {
+        "fullName": "achu",
+        "email": "achu@gmail.com",
+        "phone": "78907890789",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "HFiIYk4YfMM",
+          "productId": "6",
+          "name": "Outdoor Hiking Jacket",
+          "category": "Hiking",
+          "price": 2799,
+          "rating": 4.7,
+          "imageKey": "Hikejacket",
+          "image": "/src/assets/frontHikejacket.png",
+          "quantity": 5,
+          "id": "0GGXPGGtJUs"
+        }
+      ],
+      "subtotal": 13995,
+      "deliveryCharge": 0,
+      "total": 13995,
+      "status": "Pending",
+      "createdAt": "2026-11-30T05:49:14.864Z",
+      "id": "t4SbokRa_bE"
     }
   ],
   "cart": [],

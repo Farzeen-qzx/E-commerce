@@ -11,6 +11,9 @@ function AdminUsers() {
   const queryClient = useQueryClient();
 
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const usersPerPage = 5;
 
   // Fetch Users
   const { data, isPending, isError } = useQuery({
@@ -32,6 +35,7 @@ function AdminUsers() {
   // Handle Search
   function handleSearch(event) {
     setSearch(event.target.value);
+    setCurrentPage(1);
   }
 
   // Handle Block / Unblock
@@ -65,6 +69,17 @@ function AdminUsers() {
       email.toLowerCase().includes(search.toLowerCase())
     );
   });
+
+  // Pagination Calculations
+  const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+
+  const validCurrentPage =
+    totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
+
+  const lastIndex = validCurrentPage * usersPerPage;
+  const firstIndex = lastIndex - usersPerPage;
+
+  const currentUsers = filteredUsers.slice(firstIndex, lastIndex);
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -135,7 +150,7 @@ function AdminUsers() {
                   </td>
                 </tr>
               ) : (
-                filteredUsers.map(function (item) {
+                currentUsers.map(function (item) {
                   return (
                     <tr key={item.id} className="border-t">
                       <td className="p-4">{item.id}</td>
@@ -180,6 +195,35 @@ function AdminUsers() {
             </tbody>
           </table>
         </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex flex-wrap justify-center items-center gap-4 mt-6">
+            <button
+              onClick={function () {
+                setCurrentPage(validCurrentPage - 1);
+              }}
+              disabled={validCurrentPage === 1}
+              className="bg-gray-700 text-white px-4 py-2 rounded disabled:opacity-40"
+            >
+              Previous
+            </button>
+
+            <span className="font-medium">
+              Page {validCurrentPage} of {totalPages}
+            </span>
+
+            <button
+              onClick={function () {
+                setCurrentPage(validCurrentPage + 1);
+              }}
+              disabled={validCurrentPage === totalPages}
+              className="bg-gray-700 text-white px-4 py-2 rounded disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        )}
 
         {/* Total Users */}
         <div className="mt-5 text-gray-600">Total Users: {users.length}</div>
