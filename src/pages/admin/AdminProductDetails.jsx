@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
-import AdminSidebar from "../../components/admin/AdminSidebar";
 
 // Import product images
 const images = import.meta.glob("../../assets/*.png", {
@@ -101,11 +100,8 @@ function AdminProductDetails() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col lg:flex-row">
-      {/* Admin Sidebar */}
-      <AdminSidebar />
-
-      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-gray-100">
+      <div className="min-w-0 p-4 sm:p-6 lg:p-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">

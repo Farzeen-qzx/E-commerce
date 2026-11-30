@@ -10,7 +10,7 @@
       "imageKey": "TrekBackpack",
       "stock": 11,
       "description": "A spacious and durable trekking backpack designed for long adventures. It features multiple compartments, comfortable shoulder straps and plenty of storage space for your trekking essentials.",
-      "isDeleted": false
+      "isDeleted": true
     },
     {
       "id": "2",
@@ -44,7 +44,8 @@
       "rating": 4.6,
       "imageKey": "Campmattress",
       "stock": 10,
-      "description": "A comfortable and portable camping mattress designed to provide better rest during outdoor trips. Its lightweight construction makes it easy to carry and suitable for camping adventures."
+      "description": "A comfortable and portable camping mattress designed to provide better rest during outdoor trips. Its lightweight construction makes it easy to carry and suitable for camping adventures.",
+      "isDeleted": true
     },
     {
       "id": "5",
@@ -54,7 +55,7 @@
       "price": 4599,
       "rating": 4.8,
       "imageKey": "Camptent",
-      "stock": 10,
+      "stock": 3,
       "description": "A spacious waterproof camping tent designed to protect you from rain and wind. It offers a comfortable shelter for outdoor adventures and is easy to set up and carry."
     },
     {
@@ -171,19 +172,13 @@
   ],
   "users": [
     {
-      "fullName": "Farzeen qzx",
+      "fullName": "Farzeen",
       "email": "farzeenqzx@gmail.com",
       "password": "Farzeen@123",
       "id": "0q9K49Cf3IA",
       "isBlocked": false,
       "phone": "8086736116",
       "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh"
-    },
-    {
-      "fullName": "Farzeen qzx",
-      "email": "farzeenqzx@gmil.com",
-      "password": "123456789Aa@",
-      "id": "viErznwGHTI"
     },
     {
       "fullName": "arun",
@@ -208,6 +203,12 @@
       "email": "achu@gmail.com",
       "password": "Achu@123",
       "id": "HFiIYk4YfMM"
+    },
+    {
+      "fullName": "Akhil",
+      "email": "akhil@gmail.com",
+      "password": "Akhil@123",
+      "id": "UtCM8bmAB8k"
     }
   ],
   "orders": [
@@ -303,7 +304,7 @@
       "subtotal": 8296,
       "deliveryCharge": 0,
       "total": 8296,
-      "status": "Pending",
+      "status": "Delivered",
       "createdAt": "2026-11-30T05:44:43.927Z",
       "id": "GeToOQGQJ6M"
     },
@@ -387,7 +388,7 @@
       "subtotal": 7395,
       "deliveryCharge": 0,
       "total": 7395,
-      "status": "Pending",
+      "status": "Delivered",
       "createdAt": "2026-11-30T05:46:36.950Z",
       "id": "IpzQNpoZVXs"
     },
@@ -471,7 +472,7 @@
       "subtotal": 9194,
       "deliveryCharge": 0,
       "total": 9194,
-      "status": "Pending",
+      "status": "Delivered",
       "createdAt": "2026-11-30T05:48:13.401Z",
       "id": "C_U0coeKug0"
     },
@@ -504,6 +505,36 @@
       "status": "Pending",
       "createdAt": "2026-11-30T05:49:14.864Z",
       "id": "t4SbokRa_bE"
+    },
+    {
+      "userId": "UtCM8bmAB8k",
+      "customer": {
+        "fullName": "Akhil",
+        "email": "akhil@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "UtCM8bmAB8k",
+          "productId": "5",
+          "name": "Waterproof Camping Tent",
+          "category": "Camping",
+          "price": 4599,
+          "rating": 4.8,
+          "imageKey": "Camptent",
+          "image": "/src/assets/frontCamptent.png",
+          "quantity": 7,
+          "id": "S75AYV3BTz4"
+        }
+      ],
+      "subtotal": 32193,
+      "deliveryCharge": 0,
+      "total": 32193,
+      "status": "Delivered",
+      "createdAt": "2026-11-30T05:56:41.266Z",
+      "id": "TcuMkNvCLd4"
     }
   ],
   "cart": [],
