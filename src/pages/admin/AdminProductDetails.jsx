@@ -9,33 +9,42 @@ const images = import.meta.glob("../../assets/*.png", {
   import: "default",
 });
 
-// Find product images
-function getProductImages(product) {
-  const imageKey = String(product.imageKey || "").toLowerCase();
+// Get image using exact image key
+function getImage(imageKey) {
+  if (!imageKey) {
+    return "";
+  }
 
-  let frontImage = "";
-  let sideImage = "";
-  let backImage = "";
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path.split("/").pop().replace(".png", "");
 
-  Object.keys(images).forEach(function (path) {
-    const filename = path.split("/").pop().toLowerCase();
-
-    if (imageKey !== "" && filename.includes(imageKey)) {
-      if (filename.startsWith("front")) {
-        frontImage = images[path];
-      } else if (filename.startsWith("side")) {
-        sideImage = images[path];
-      } else if (filename.startsWith("back")) {
-        backImage = images[path];
-      }
-    }
+    return filename.toLowerCase() === String(imageKey).toLowerCase();
   });
 
-  return [
-    { name: "Front View", image: frontImage },
-    { name: "Side View", image: sideImage },
-    { name: "Back View", image: backImage },
-  ].filter(function (item) {
+  return imagePath ? images[imagePath] : "";
+}
+
+// Get all three product images
+function getProductImages(product) {
+  const productImages = [
+    {
+      name: "Front View",
+      imageKey: product.frontImageKey,
+      image: getImage(product.frontImageKey),
+    },
+    {
+      name: "Side View",
+      imageKey: product.sideImageKey,
+      image: getImage(product.sideImageKey),
+    },
+    {
+      name: "Back View",
+      imageKey: product.backImageKey,
+      image: getImage(product.backImageKey),
+    },
+  ];
+
+  return productImages.filter(function (item) {
     return item.image !== "";
   });
 }
@@ -91,10 +100,11 @@ function AdminProductDetails() {
   const product = data;
   const productImages = getProductImages(product);
 
-  // Fallback Image
+  // Fallback for older products
   if (productImages.length === 0 && product.image) {
     productImages.push({
       name: "Product Image",
+      imageKey: "Old image",
       image: product.image,
     });
   }
@@ -103,6 +113,7 @@ function AdminProductDetails() {
     <div className="min-h-screen bg-gray-100">
       <div className="min-w-0 p-4 sm:p-6 lg:p-8">
         {/* Header */}
+
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
             Product Details
@@ -119,9 +130,11 @@ function AdminProductDetails() {
         </div>
 
         {/* Product Details */}
+
         <div className="bg-white rounded-xl shadow-sm p-5 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Product Images */}
+
             <div>
               <h2 className="text-xl font-bold mb-5">Product Images</h2>
 
@@ -153,6 +166,7 @@ function AdminProductDetails() {
             </div>
 
             {/* Product Information */}
+
             <div>
               <h2 className="text-xl font-bold mb-5">Product Information</h2>
 
@@ -202,10 +216,26 @@ function AdminProductDetails() {
                   </p>
                 </div>
 
+                {/* Three Image Keys */}
+
                 <div>
-                  <p className="text-sm text-gray-500">Image Key</p>
+                  <p className="text-sm text-gray-500">Front Image Key</p>
                   <p className="font-semibold text-gray-800">
-                    {product.imageKey || "N/A"}
+                    {product.frontImageKey || "N/A"}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm text-gray-500">Side Image Key</p>
+                  <p className="font-semibold text-gray-800">
+                    {product.sideImageKey || "N/A"}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm text-gray-500">Back Image Key</p>
+                  <p className="font-semibold text-gray-800">
+                    {product.backImageKey || "N/A"}
                   </p>
                 </div>
 

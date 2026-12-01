@@ -10,6 +10,28 @@ import {
   deleteAdminProduct,
 } from "../../services/adminProductService";
 
+// Import all PNG images from assets
+const productAssets = import.meta.glob("../../assets/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+// Get image using its exact image key
+function getProductImage(imageKey) {
+  if (!imageKey) {
+    return "";
+  }
+
+  const imagePath = Object.keys(productAssets).find(function (path) {
+    const filename = path.split("/").pop().replace(".png", "");
+
+    return filename.toLowerCase() === String(imageKey).toLowerCase();
+  });
+
+  return imagePath ? productAssets[imagePath] : "";
+}
+
 function AdminProducts() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -20,6 +42,7 @@ function AdminProducts() {
 
   const productsPerPage = 5;
 
+  // Initial Product Data
   const initialProduct = {
     name: "",
     brand: "",
@@ -27,7 +50,9 @@ function AdminProducts() {
     price: "",
     stock: "",
     rating: "",
-    imageKey: "",
+    frontImageKey: "",
+    sideImageKey: "",
+    backImageKey: "",
     description: "",
   };
 
@@ -149,14 +174,24 @@ function AdminProducts() {
   // Open Edit Form
   function handleEdit(item) {
     setProduct({
-      name: item.name,
-      brand: item.brand,
-      category: item.category,
-      price: item.price,
-      stock: item.stock,
-      rating: item.rating,
-      imageKey: item.imageKey,
-      description: item.description,
+      name: item.name || "",
+      brand: item.brand || "",
+      category: item.category || "",
+      price: item.price ?? "",
+      stock: item.stock ?? "",
+      rating: item.rating ?? "",
+
+      // Support older products that used one imageKey
+      frontImageKey:
+        item.frontImageKey || (item.imageKey ? `front${item.imageKey}` : ""),
+
+      sideImageKey:
+        item.sideImageKey || (item.imageKey ? `side${item.imageKey}` : ""),
+
+      backImageKey:
+        item.backImageKey || (item.imageKey ? `back${item.imageKey}` : ""),
+
+      description: item.description || "",
     });
 
     setEditId(item.id);
@@ -246,6 +281,7 @@ function AdminProducts() {
     <div className="min-h-screen bg-gray-100">
       <div className="min-w-0">
         {/* Header */}
+
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold">Manage Products</h1>
 
@@ -258,6 +294,7 @@ function AdminProducts() {
         </div>
 
         {/* Modal Form */}
+
         {showForm && (
           <div
             className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
@@ -273,6 +310,7 @@ function AdminProducts() {
               aria-labelledby="product-form-title"
             >
               {/* Modal Header */}
+
               <div className="flex justify-between items-center mb-6">
                 <h2
                   id="product-form-title"
@@ -292,6 +330,7 @@ function AdminProducts() {
               </div>
 
               {/* Product Form */}
+
               <form onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input
@@ -359,15 +398,99 @@ function AdminProducts() {
                     className="border p-3 rounded-lg w-full"
                   />
 
+                  {/* Front Image Key */}
+
                   <input
                     type="text"
-                    name="imageKey"
-                    placeholder="Image Key"
-                    value={product.imageKey}
+                    name="frontImageKey"
+                    placeholder="Front Image Key (frontTrekBackpack)"
+                    value={product.frontImageKey}
                     onChange={handleChange}
                     required
                     className="border p-3 rounded-lg w-full sm:col-span-2"
                   />
+
+                  {/* Side Image Key */}
+
+                  <input
+                    type="text"
+                    name="sideImageKey"
+                    placeholder="Side Image Key (sideTrekBackpack)"
+                    value={product.sideImageKey}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full sm:col-span-2"
+                  />
+
+                  {/* Back Image Key */}
+
+                  <input
+                    type="text"
+                    name="backImageKey"
+                    placeholder="Back Image Key (backTrekBackpack)"
+                    value={product.backImageKey}
+                    onChange={handleChange}
+                    required
+                    className="border p-3 rounded-lg w-full sm:col-span-2"
+                  />
+
+                  {/* Image Previews */}
+
+                  <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {/* Front Preview */}
+
+                    <div>
+                      <p className="font-medium mb-2">Front Image</p>
+
+                      {getProductImage(product.frontImageKey) ? (
+                        <img
+                          src={getProductImage(product.frontImageKey)}
+                          alt="Front"
+                          className="w-24 h-24 object-contain border rounded-lg"
+                        />
+                      ) : (
+                        <p className="text-sm text-red-600">
+                          Front image not found
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Side Preview */}
+
+                    <div>
+                      <p className="font-medium mb-2">Side Image</p>
+
+                      {getProductImage(product.sideImageKey) ? (
+                        <img
+                          src={getProductImage(product.sideImageKey)}
+                          alt="Side"
+                          className="w-24 h-24 object-contain border rounded-lg"
+                        />
+                      ) : (
+                        <p className="text-sm text-red-600">
+                          Side image not found
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Back Preview */}
+
+                    <div>
+                      <p className="font-medium mb-2">Back Image</p>
+
+                      {getProductImage(product.backImageKey) ? (
+                        <img
+                          src={getProductImage(product.backImageKey)}
+                          alt="Back"
+                          className="w-24 h-24 object-contain border rounded-lg"
+                        />
+                      ) : (
+                        <p className="text-sm text-red-600">
+                          Back image not found
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
                   <textarea
                     name="description"
@@ -381,6 +504,7 @@ function AdminProducts() {
                 </div>
 
                 {/* Form Buttons */}
+
                 <div className="flex flex-col sm:flex-row gap-3 mt-6">
                   <button
                     type="submit"
@@ -404,6 +528,7 @@ function AdminProducts() {
                 </div>
 
                 {/* Form Errors */}
+
                 {(addMutation.isError || updateMutation.isError) && (
                   <p className="text-red-600 mt-4">
                     Failed to save product. Please try again.
@@ -415,6 +540,7 @@ function AdminProducts() {
         )}
 
         {/* Products Table */}
+
         <div className="bg-white rounded-xl shadow overflow-x-auto">
           <table className="w-full min-w-[850px] text-left">
             <thead className="bg-gray-100">
@@ -466,6 +592,7 @@ function AdminProducts() {
                       <td className="p-4">
                         <div className="flex gap-2">
                           {/* View Button */}
+
                           <button
                             onClick={function () {
                               handleView(item.id);
@@ -476,6 +603,7 @@ function AdminProducts() {
                           </button>
 
                           {/* Edit Button */}
+
                           <button
                             onClick={function () {
                               handleEdit(item);
@@ -486,6 +614,7 @@ function AdminProducts() {
                           </button>
 
                           {/* Trash Button */}
+
                           <button
                             onClick={function () {
                               handleDelete(item.id);
@@ -497,6 +626,7 @@ function AdminProducts() {
                           </button>
 
                           {/* Permanent Delete Button */}
+
                           <button
                             onClick={function () {
                               handlePermanentDelete(item.id);
@@ -517,6 +647,7 @@ function AdminProducts() {
         </div>
 
         {/* Pagination */}
+
         {totalPages > 1 && (
           <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 mt-6">
             <button

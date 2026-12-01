@@ -3,6 +3,38 @@ import { useSelector } from "react-redux";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { fetchOrders, cancelOrder } from "../../api/orderApi";
 
+const images = import.meta.glob("../../assets/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+function getImage(imageKey) {
+  if (!imageKey) {
+    return "";
+  }
+
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path.split("/").pop().replace(".png", "");
+
+    return filename.toLowerCase() === String(imageKey).toLowerCase();
+  });
+
+  return imagePath ? images[imagePath] : "";
+}
+
+function getProductImage(product) {
+  if (!product) {
+    return "";
+  }
+
+  const frontImage = getImage(product.frontImageKey);
+  const sideImage = getImage(product.sideImageKey);
+  const backImage = getImage(product.backImageKey);
+
+  return frontImage || sideImage || backImage || product.image || "";
+}
+
 function Orders() {
   const user = useSelector(function (state) {
     return state.auth.user;
@@ -10,11 +42,9 @@ function Orders() {
 
   const queryClient = useQueryClient();
 
-  // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 4;
 
-  // Fetch orders
   const {
     data = [],
     isLoading,
@@ -28,6 +58,7 @@ function Orders() {
   });
 
   // Pagination calculations
+
   const totalPages = Math.ceil(data.length / itemsPerPage);
 
   const startIndex = (currentPage - 1) * itemsPerPage;
@@ -37,6 +68,7 @@ function Orders() {
   const currentOrders = data.slice(startIndex, endIndex);
 
   // Cancel order
+
   const cancelMutation = useMutation({
     mutationFn: cancelOrder,
 
@@ -58,6 +90,7 @@ function Orders() {
   }
 
   // Previous Page
+
   function handlePrevious() {
     if (currentPage > 1) {
       setCurrentPage(currentPage - 1);
@@ -65,6 +98,7 @@ function Orders() {
   }
 
   // Next Page
+
   function handleNext() {
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
@@ -81,7 +115,6 @@ function Orders() {
     );
   }
 
-  // Loading
   if (isLoading) {
     return (
       <div className="min-h-screen flex justify-center items-center">
@@ -92,7 +125,6 @@ function Orders() {
     );
   }
 
-  // Error
   if (isError) {
     return (
       <div className="text-center py-20">
@@ -106,8 +138,6 @@ function Orders() {
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-6">
       <div className="max-w-5xl mx-auto">
-        {/* Page Heading */}
-
         <div className="mb-10">
           <h1 className="text-4xl font-bold text-green-900">My Orders</h1>
 
@@ -115,8 +145,6 @@ function Orders() {
             Track and manage all your TrailNest orders.
           </p>
         </div>
-
-        {/* Empty Orders */}
 
         {data.length === 0 ? (
           <div className="bg-white rounded-2xl shadow-sm p-12 text-center">
@@ -129,8 +157,6 @@ function Orders() {
           </div>
         ) : (
           <>
-            {/* Orders List */}
-
             <div className="space-y-7">
               {currentOrders.map(function (order) {
                 return (
@@ -188,15 +214,27 @@ function Orders() {
                               key={index}
                               className="flex justify-between items-center border-b border-gray-100 pb-4"
                             >
-                              <div>
-                                <p className="font-semibold text-gray-800">
-                                  {product.name}
-                                </p>
+                              <div className="flex items-center gap-4">
+                                <img
+                                  src={getProductImage(product)}
+                                  alt={product.name}
+                                  className="w-16 h-16 object-contain rounded-lg"
+                                />
 
-                                <p className="text-sm text-gray-500">
-                                  Quantity: {product.quantity}
-                                </p>
+                                <div>
+                                  <p className="font-semibold text-gray-800">
+                                    {product.name}
+                                  </p>
+
+                                  <p className="text-sm text-gray-500">
+                                    Quantity: {product.quantity}
+                                  </p>
+                                </div>
                               </div>
+
+                              <span className="font-semibold text-gray-700">
+                                ₹{product.price * product.quantity}
+                              </span>
                             </div>
                           );
                         })}

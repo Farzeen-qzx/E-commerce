@@ -26,40 +26,35 @@ const brandLogos = {
   Puma: SiPuma,
 };
 
+// Import all PNG images from assets
 const images = import.meta.glob("/src/assets/*.png", {
   eager: true,
   query: "?url",
   import: "default",
 });
 
-function getProductImages(product) {
-  const views = {
-    Front: "",
-    Side: "",
-    Back: "",
-  };
-
-  const imageKey = String(product.imageKey || "").toLowerCase();
-
+// Get image using image key
+function getImage(imageKey) {
   if (!imageKey) {
-    return views;
+    return "";
   }
 
-  Object.keys(images).forEach(function (path) {
-    const filename = path.split("/").pop().toLowerCase();
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path.split("/").pop();
 
-    if (filename.includes(imageKey)) {
-      if (filename.startsWith("front")) {
-        views.Front = images[path];
-      } else if (filename.startsWith("side")) {
-        views.Side = images[path];
-      } else if (filename.startsWith("back")) {
-        views.Back = images[path];
-      }
-    }
+    return filename.replace(".png", "") === imageKey;
   });
 
-  return views;
+  return imagePath ? images[imagePath] : "";
+}
+
+// Get all three product images
+function getProductImages(product) {
+  return {
+    Front: getImage(product.frontImageKey),
+    Side: getImage(product.sideImageKey),
+    Back: getImage(product.backImageKey),
+  };
 }
 
 function ProductDetails() {
@@ -104,8 +99,6 @@ function ProductDetails() {
   });
 
   // Find selected product
-  // Exclude products moved to Trash
-
   const product = products.find(function (item) {
     return String(item.id) === id && item.isDeleted !== true;
   });
@@ -175,7 +168,7 @@ function ProductDetails() {
     );
   }
 
-  // Product not found or moved to Trash
+  // Product not found
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -225,7 +218,6 @@ function ProductDetails() {
       return;
     }
 
-    // useCart handles stock validation and toast notifications
     addToCart(product);
   }
 
@@ -306,13 +298,11 @@ function ProductDetails() {
           {/* Product Information */}
 
           <div className="flex flex-col justify-center">
-            {/* Category */}
-
             <p className="text-green-700 font-semibold uppercase tracking-wide">
               {product.category}
             </p>
 
-            {/* Brand Logo and Name */}
+            {/* Brand */}
 
             <div className="flex items-center gap-3 mt-3">
               {BrandLogo && <BrandLogo size={30} />}

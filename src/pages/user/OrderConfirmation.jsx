@@ -1,5 +1,37 @@
 import { Link, useLocation } from "react-router-dom";
 
+const images = import.meta.glob("../../assets/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+function getImage(imageKey) {
+  if (!imageKey) {
+    return "";
+  }
+
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path.split("/").pop().replace(".png", "");
+
+    return filename.toLowerCase() === String(imageKey).toLowerCase();
+  });
+
+  return imagePath ? images[imagePath] : "";
+}
+
+function getProductImage(product) {
+  if (!product) {
+    return "";
+  }
+
+  const frontImage = getImage(product.frontImageKey);
+  const sideImage = getImage(product.sideImageKey);
+  const backImage = getImage(product.backImageKey);
+
+  return frontImage || sideImage || backImage || product.image || "";
+}
+
 function OrderConfirmation() {
   const location = useLocation();
   const order = location.state?.order;
@@ -28,8 +60,6 @@ function OrderConfirmation() {
   return (
     <section className="min-h-screen bg-gray-50 flex justify-center items-center p-6">
       <div className="bg-white max-w-2xl w-full rounded-2xl shadow-lg p-8">
-        {/* Success Message */}
-
         <div className="text-center">
           <div className="w-20 h-20 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-5xl mx-auto mb-5">
             ✓
@@ -45,8 +75,6 @@ function OrderConfirmation() {
         </div>
 
         <hr className="my-7" />
-
-        {/* Order Details */}
 
         <div>
           <h2 className="text-xl font-bold mb-5">Order Details</h2>
@@ -95,8 +123,6 @@ function OrderConfirmation() {
 
         <hr className="my-7" />
 
-        {/* Ordered Products */}
-
         <div>
           <h2 className="text-xl font-bold mb-5">Ordered Products</h2>
 
@@ -108,7 +134,7 @@ function OrderConfirmation() {
               >
                 <div className="flex items-center gap-4">
                   <img
-                    src={product.image}
+                    src={getProductImage(product)}
                     alt={product.name}
                     className="w-16 h-16 object-contain rounded-lg"
                   />
@@ -132,8 +158,6 @@ function OrderConfirmation() {
 
         <hr className="my-6" />
 
-        {/* Price Summary */}
-
         <div className="space-y-3">
           <div className="flex justify-between">
             <span>Subtotal</span>
@@ -153,8 +177,6 @@ function OrderConfirmation() {
             <span>₹{order.total}</span>
           </div>
         </div>
-
-        {/* Continue Shopping */}
 
         <Link
           to="/products"

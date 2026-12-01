@@ -33,35 +33,33 @@ const images = import.meta.glob("../../assets/*.png", {
   import: "default",
 });
 
-// Find product images
-function getProductImages(product) {
-  const views = {
-    Front: "",
-    Side: "",
-    Back: "",
-  };
+// Get image using image key
+function getImage(imageKey) {
+  if (!imageKey) {
+    return "";
+  }
 
-  const imageKey = String(product.imageKey || "").toLowerCase();
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path.split("/").pop().replace(".png", "");
 
-  Object.keys(images).forEach(function (path) {
-    const filename = path.split("/").pop().toLowerCase();
-
-    if (filename.includes(imageKey) && imageKey !== "") {
-      if (filename.startsWith("front")) {
-        views.Front = images[path];
-      } else if (filename.startsWith("side")) {
-        views.Side = images[path];
-      } else if (filename.startsWith("back")) {
-        views.Back = images[path];
-      }
-    }
+    return filename.toLowerCase() === String(imageKey).toLowerCase();
   });
 
-  return views;
+  return imagePath ? images[imagePath] : "";
+}
+
+// Get all three product images
+function getProductImages(product) {
+  return {
+    Front: getImage(product.frontImageKey),
+    Side: getImage(product.sideImageKey),
+    Back: getImage(product.backImageKey),
+  };
 }
 
 function Products() {
   const navigate = useNavigate();
+
   const queryClient = useQueryClient();
 
   const { addToCart } = useCart();
@@ -221,7 +219,6 @@ function Products() {
       return;
     }
 
-    // useCart handles success and error notifications
     addToCart(product);
   }
 

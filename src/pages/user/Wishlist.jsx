@@ -10,6 +10,13 @@ import { fetchWishlist, removeWishlistItem } from "../../api/wishlistApi";
 
 import useCart from "../../hooks/useCart";
 
+// Load product images
+const images = import.meta.glob("../../assets/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
 function Wishlist() {
   const navigate = useNavigate();
 
@@ -41,6 +48,30 @@ function Wishlist() {
 
     enabled: !!user?.id,
   });
+
+  // Get image using image key
+  function getImage(imageKey) {
+    if (!imageKey) {
+      return "";
+    }
+
+    const imagePath = Object.keys(images).find(function (path) {
+      const filename = path.split("/").pop().replace(".png", "");
+
+      return filename.toLowerCase() === String(imageKey).toLowerCase();
+    });
+
+    return imagePath ? images[imagePath] : "";
+  }
+
+  // Get product image using three image keys
+  function getProductImage(product) {
+    const frontImage = getImage(product.frontImageKey);
+    const sideImage = getImage(product.sideImageKey);
+    const backImage = getImage(product.backImageKey);
+
+    return frontImage || sideImage || backImage || product.image || "";
+  }
 
   // Pagination calculations
   const totalPages = Math.ceil(wishlist.length / itemsPerPage);
@@ -83,18 +114,21 @@ function Wishlist() {
       category: product.category,
       price: product.price,
       rating: product.rating,
-      image: product.image,
+      frontImageKey: product.frontImageKey,
+      sideImageKey: product.sideImageKey,
+      backImageKey: product.backImageKey,
+      image: getProductImage(product),
     });
   }
 
-  // Previous Page
+  // Previous page
   function handlePrevious() {
     if (currentPage > 1) {
       setCurrentPage(currentPage - 1);
     }
   }
 
-  // Next Page
+  // Next page
   function handleNext() {
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
@@ -145,7 +179,6 @@ function Wishlist() {
         <h1 className="text-4xl font-bold text-center mb-10">My Wishlist</h1>
 
         {/* Empty Wishlist */}
-
         {wishlist.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-xl text-gray-500">Your wishlist is empty.</p>
@@ -162,19 +195,26 @@ function Wishlist() {
         ) : (
           <>
             {/* Wishlist Products */}
-
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
               {currentProducts.map(function (product) {
+                const productImage = getProductImage(product);
+
                 return (
                   <div
                     key={product.id}
                     className="bg-white rounded-2xl shadow-md overflow-hidden"
                   >
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="w-full h-56 object-contain p-4"
-                    />
+                    {productImage ? (
+                      <img
+                        src={productImage}
+                        alt={product.name}
+                        className="w-full h-56 object-contain p-4"
+                      />
+                    ) : (
+                      <div className="w-full h-56 flex items-center justify-center bg-gray-100 text-gray-400">
+                        No Image
+                      </div>
+                    )}
 
                     <div className="p-5">
                       <p className="text-sm text-green-700">
@@ -192,7 +232,6 @@ function Wishlist() {
                       </p>
 
                       {/* Add to Cart */}
-
                       <button
                         onClick={function () {
                           handleAddToCart(product);
@@ -203,7 +242,6 @@ function Wishlist() {
                       </button>
 
                       {/* Remove from Wishlist */}
-
                       <button
                         onClick={function () {
                           handleRemove(product);
@@ -220,7 +258,6 @@ function Wishlist() {
             </div>
 
             {/* Pagination */}
-
             {totalPages > 1 && (
               <div className="flex justify-center items-center gap-3 mt-10">
                 <button

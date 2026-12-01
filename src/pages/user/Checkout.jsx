@@ -16,27 +16,30 @@ const images = import.meta.glob("../../assets/*.png", {
   import: "default",
 });
 
-// Find product image using imageKey
-function getProductImage(product) {
-  const imageKey = String(product.imageKey || "").toLowerCase();
+// Find image using image key
+function getImage(imageKey) {
+  if (!imageKey) {
+    return "";
+  }
 
-  let frontImage = "";
-  let sideImage = "";
-  let backImage = "";
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path.split("/").pop().replace(".png", "");
 
-  Object.keys(images).forEach(function (path) {
-    const filename = path.split("/").pop().toLowerCase();
-
-    if (imageKey !== "" && filename.includes(imageKey)) {
-      if (filename.startsWith("front")) {
-        frontImage = images[path];
-      } else if (filename.startsWith("side")) {
-        sideImage = images[path];
-      } else if (filename.startsWith("back")) {
-        backImage = images[path];
-      }
-    }
+    return filename.toLowerCase() === String(imageKey).toLowerCase();
   });
+
+  return imagePath ? images[imagePath] : "";
+}
+
+// Get product image using three image keys
+function getProductImage(product) {
+  if (!product) {
+    return "";
+  }
+
+  const frontImage = getImage(product.frontImageKey);
+  const sideImage = getImage(product.sideImageKey);
+  const backImage = getImage(product.backImageKey);
 
   return frontImage || sideImage || backImage || product.image || "";
 }
@@ -159,7 +162,12 @@ function Checkout() {
           category: item.product.category,
           price: item.product.price,
           rating: item.product.rating,
-          imageKey: item.product.imageKey,
+
+          // Three image keys
+          frontImageKey: item.product.frontImageKey,
+          sideImageKey: item.product.sideImageKey,
+          backImageKey: item.product.backImageKey,
+
           image: productImage,
         };
       });

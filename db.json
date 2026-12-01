@@ -7,7 +7,9 @@
       "brand": "Nike",
       "price": 2499,
       "rating": 4.8,
-      "imageKey": "TrekBackpack",
+      "frontImageKey": "frontTrekBackpack",
+      "backImageKey": "backTrekBackpack",
+      "sideImageKey": "sideTrekBackpack",
       "stock": 11,
       "description": "A spacious and durable trekking backpack designed for long adventures. It features multiple compartments, comfortable shoulder straps and plenty of storage space for your trekking essentials.",
       "isDeleted": false
@@ -19,7 +21,9 @@
       "brand": "Adidas",
       "price": 599,
       "rating": 4.5,
-      "imageKey": "Hikecap",
+      "frontImageKey": "frontHikecap",
+      "backImageKey": "backHikecap",
+      "sideImageKey": "sideHikecap",
       "stock": 10,
       "description": "A lightweight and comfortable hiking cap that protects your face from direct sunlight. Its breathable material makes it suitable for trekking, hiking and everyday outdoor activities.",
       "isDeleted": false
@@ -31,8 +35,10 @@
       "brand": "Puma",
       "price": 3299,
       "rating": 4.9,
-      "imageKey": "Trekshoe",
-      "stock": 11,
+      "frontImageKey": "frontTrekshoe",
+      "backImageKey": "backTrekshoe",
+      "sideImageKey": "sideTrekshoe",
+      "stock": 10,
       "description": "Professional trekking shoes built for challenging outdoor trails. They provide excellent grip, ankle support and cushioning to help you walk comfortably on rocky and uneven surfaces.",
       "isDeleted": false
     },
@@ -43,7 +49,9 @@
       "brand": "Nike",
       "price": 1899,
       "rating": 4.6,
-      "imageKey": "Campmattress",
+      "frontImageKey": "frontCampmattress",
+      "backImageKey": "backCampmattress",
+      "sideImageKey": "sideCampmattress",
       "stock": 10,
       "description": "A comfortable and portable camping mattress designed to provide better rest during outdoor trips. Its lightweight construction makes it easy to carry and suitable for camping adventures.",
       "isDeleted": false
@@ -55,7 +63,9 @@
       "brand": "Adidas",
       "price": 4599,
       "rating": 4.8,
-      "imageKey": "Camptent",
+      "frontImageKey": "frontCamptent",
+      "backImageKey": "backCamptent",
+      "sideImageKey": "sideCamptent",
       "stock": 3,
       "description": "A spacious waterproof camping tent designed to protect you from rain and wind. It offers a comfortable shelter for outdoor adventures and is easy to set up and carry."
     },
@@ -66,7 +76,9 @@
       "brand": "Puma",
       "price": 2799,
       "rating": 4.7,
-      "imageKey": "Hikejacket",
+      "frontImageKey": "frontHikejacket",
+      "backImageKey": "backHikejacket",
+      "sideImageKey": "sideHikejacket",
       "stock": 4,
       "description": "A versatile outdoor hiking jacket designed to provide comfort and protection during outdoor activities. Its practical design makes it suitable for cool weather, trekking and hiking."
     },
@@ -77,7 +89,9 @@
       "brand": "Nike",
       "price": 799,
       "rating": 4.4,
-      "imageKey": "Trekbottle",
+      "frontImageKey": "frontTrekbottle",
+      "backImageKey": "backTrekbottle",
+      "sideImageKey": "sideTrekbottle",
       "stock": 12,
       "description": "A durable stainless steel water bottle that helps you stay hydrated during long journeys. Its portable design makes it convenient to carry while trekking, hiking or travelling."
     },
@@ -88,7 +102,9 @@
       "brand": "Adidas",
       "price": 999,
       "rating": 4.5,
-      "imageKey": "Camplantern",
+      "frontImageKey": "frontCamplantern",
+      "backImageKey": "backCamplantern",
+      "sideImageKey": "sideCamplantern",
       "stock": 9,
       "description": "A portable camping lantern that provides convenient lighting during nighttime outdoor activities. Its compact design makes it easy to pack and useful for camping and emergency situations."
     },
@@ -99,7 +115,9 @@
       "brand": "Puma",
       "price": 1299,
       "rating": 4.6,
-      "imageKey": "Trekpoles",
+      "frontImageKey": "frontTrekpoles",
+      "backImageKey": "backTrekpoles",
+      "sideImageKey": "sideTrekpoles",
       "stock": 10,
       "description": "Reliable trekking poles designed to improve balance and stability on uneven trails. They provide additional support while climbing hills, walking downhill and exploring difficult terrain."
     },
@@ -110,7 +128,9 @@
       "brand": "Nike",
       "price": 899,
       "rating": 4.3,
-      "imageKey": "Hikeglass",
+      "frontImageKey": "frontHikeglass",
+      "backImageKey": "backHikeglass",
+      "sideImageKey": "sideHikeglass",
       "stock": 12,
       "description": "Stylish outdoor sunglasses designed to protect your eyes from bright sunlight. Their lightweight frame makes them comfortable to wear during hiking, travelling and other outdoor activities.",
       "isDeleted": false
@@ -122,7 +142,9 @@
       "brand": "Adidas",
       "price": 2199,
       "rating": 4.7,
-      "imageKey": "Sleepbag",
+      "frontImageKey": "frontSleepbag",
+      "backImageKey": "backSleepbag",
+      "sideImageKey": "sideSleepbag",
       "stock": 10,
       "description": "A comfortable camping sleeping bag designed to provide warmth and relaxation during overnight outdoor trips. Its portable design makes it easy to carry and store."
     },
@@ -133,7 +155,9 @@
       "brand": "Puma",
       "price": 499,
       "rating": 4.2,
-      "imageKey": "Hikeshoe",
+      "frontImageKey": "frontHikeshoe",
+      "backImageKey": "backHikeshoe",
+      "sideImageKey": "sideHikeshoe",
       "stock": 10,
       "description": "Lightweight hiking shoes designed for everyday outdoor exploration. They offer a comfortable fit and practical grip for walking on trails and other outdoor surfaces."
     },
@@ -144,7 +168,9 @@
       "brand": "Nike",
       "price": 699,
       "rating": 4.4,
-      "imageKey": "Trekstick",
+      "frontImageKey": "frontTrekstick",
+      "backImageKey": "backTrekstick",
+      "sideImageKey": "sideTrekstick",
       "stock": 12,
       "description": "A practical trekking stick that provides extra balance and support while walking on challenging trails. It is suitable for mountain climbing, hiking and long-distance trekking."
     },
@@ -155,7 +181,9 @@
       "brand": "Adidas",
       "price": 1599,
       "rating": 4.6,
-      "imageKey": "Campchair",
+      "frontImageKey": "frontCampchair",
+      "backImageKey": "backCampchair",
+      "sideImageKey": "sideCampchair",
       "stock": 12,
       "description": "A foldable and portable camping chair designed for comfortable seating during outdoor adventures. Its compact design makes it convenient to carry for camping, fishing and picnics."
     },
@@ -166,7 +194,9 @@
       "brand": "Puma",
       "price": 749,
       "rating": 4.5,
-      "imageKey": "Campbackpack",
+      "frontImageKey": "frontCampbackpack",
+      "backImageKey": "backCampbackpack",
+      "sideImageKey": "sideCampbackpack",
       "stock": 12,
       "description": "A compact camping backpack with practical storage space for your outdoor essentials. Its lightweight design makes it suitable for short trips, camping and everyday travel.",
       "isDeleted": false
@@ -537,6 +567,38 @@
       "status": "Delivered",
       "createdAt": "2026-11-30T05:56:41.266Z",
       "id": "TcuMkNvCLd4"
+    },
+    {
+      "userId": "0q9K49Cf3IA",
+      "customer": {
+        "fullName": "Farzeen",
+        "email": "farzeenqzx@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "0q9K49Cf3IA",
+          "productId": "3",
+          "name": "Professional Trekking Shoes",
+          "category": "Trekking",
+          "price": 3299,
+          "rating": 4.9,
+          "frontImageKey": "frontTrekshoe",
+          "sideImageKey": "sideTrekshoe",
+          "backImageKey": "backTrekshoe",
+          "image": "/src/assets/frontTrekshoe.png",
+          "quantity": 1,
+          "id": "9dyLh9xKucs"
+        }
+      ],
+      "subtotal": 3299,
+      "deliveryCharge": 0,
+      "total": 3299,
+      "status": "Pending",
+      "createdAt": "2026-12-01T09:17:59.406Z",
+      "id": "fkQA5Mn7yHw"
     }
   ],
   "cart": [],
