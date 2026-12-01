@@ -10,7 +10,7 @@
       "imageKey": "TrekBackpack",
       "stock": 11,
       "description": "A spacious and durable trekking backpack designed for long adventures. It features multiple compartments, comfortable shoulder straps and plenty of storage space for your trekking essentials.",
-      "isDeleted": true
+      "isDeleted": false
     },
     {
       "id": "2",
@@ -21,7 +21,8 @@
       "rating": 4.5,
       "imageKey": "Hikecap",
       "stock": 10,
-      "description": "A lightweight and comfortable hiking cap that protects your face from direct sunlight. Its breathable material makes it suitable for trekking, hiking and everyday outdoor activities."
+      "description": "A lightweight and comfortable hiking cap that protects your face from direct sunlight. Its breathable material makes it suitable for trekking, hiking and everyday outdoor activities.",
+      "isDeleted": false
     },
     {
       "id": "3",
@@ -45,7 +46,7 @@
       "imageKey": "Campmattress",
       "stock": 10,
       "description": "A comfortable and portable camping mattress designed to provide better rest during outdoor trips. Its lightweight construction makes it easy to carry and suitable for camping adventures.",
-      "isDeleted": true
+      "isDeleted": false
     },
     {
       "id": "5",
@@ -111,7 +112,8 @@
       "rating": 4.3,
       "imageKey": "Hikeglass",
       "stock": 12,
-      "description": "Stylish outdoor sunglasses designed to protect your eyes from bright sunlight. Their lightweight frame makes them comfortable to wear during hiking, travelling and other outdoor activities."
+      "description": "Stylish outdoor sunglasses designed to protect your eyes from bright sunlight. Their lightweight frame makes them comfortable to wear during hiking, travelling and other outdoor activities.",
+      "isDeleted": false
     },
     {
       "id": "11",

@@ -28,10 +28,6 @@ function ProtectedRoute({ children }) {
 
     refetchInterval: 1000,
 
-    refetchIntervalInBackground: true,
-
-    refetchOnWindowFocus: true,
-
     retry: false,
   });
 
