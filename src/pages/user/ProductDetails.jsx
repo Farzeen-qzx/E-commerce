@@ -39,10 +39,18 @@ function getImage(imageKey) {
     return "";
   }
 
-  const imagePath = Object.keys(images).find(function (path) {
-    const filename = path.split("/").pop();
+  const searchKey = String(imageKey)
+    .trim()
+    .replace(/\.png$/i, "")
+    .toLowerCase();
 
-    return filename.replace(".png", "") === imageKey;
+  const imagePath = Object.keys(images).find(function (path) {
+    const filename = path
+      .split("/")
+      .pop()
+      .replace(/\.png$/i, "");
+
+    return filename.toLowerCase() === searchKey;
   });
 
   return imagePath ? images[imagePath] : "";
@@ -50,10 +58,20 @@ function getImage(imageKey) {
 
 // Get all three product images
 function getProductImages(product) {
+  const frontKey =
+    product.frontImageKey ||
+    (product.imageKey ? `front${product.imageKey}` : "");
+
+  const sideKey =
+    product.sideImageKey || (product.imageKey ? `side${product.imageKey}` : "");
+
+  const backKey =
+    product.backImageKey || (product.imageKey ? `back${product.imageKey}` : "");
+
   return {
-    Front: getImage(product.frontImageKey),
-    Side: getImage(product.sideImageKey),
-    Back: getImage(product.backImageKey),
+    Front: getImage(frontKey),
+    Side: getImage(sideKey),
+    Back: getImage(backKey),
   };
 }
 
@@ -72,7 +90,7 @@ function ProductDetails() {
 
   const [selectedView, setSelectedView] = useState("Front");
 
-  // Fetch products
+  // Fetch Products
   const {
     data: products = [],
     isLoading,
@@ -87,7 +105,7 @@ function ProductDetails() {
     },
   });
 
-  // Fetch wishlist
+  // Fetch Wishlist
   const { data: wishlist = [] } = useQuery({
     queryKey: ["wishlist", user?.id],
 
@@ -98,12 +116,12 @@ function ProductDetails() {
     enabled: !!user?.id,
   });
 
-  // Find selected product
+  // Find Selected Product
   const product = products.find(function (item) {
     return String(item.id) === id && item.isDeleted !== true;
   });
 
-  // Add wishlist mutation
+  // Add Wishlist Mutation
   const addWishlistMutation = useMutation({
     mutationFn: function (product) {
       return addWishlistItem(user.id, product);
@@ -122,7 +140,7 @@ function ProductDetails() {
     },
   });
 
-  // Remove wishlist mutation
+  // Remove Wishlist Mutation
   const removeWishlistMutation = useMutation({
     mutationFn: function (wishlistId) {
       return removeWishlistItem(wishlistId);
@@ -141,7 +159,7 @@ function ProductDetails() {
     },
   });
 
-  // Loading state
+  // Loading State
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -150,7 +168,7 @@ function ProductDetails() {
     );
   }
 
-  // Error state
+  // Error State
   if (isError) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -168,7 +186,7 @@ function ProductDetails() {
     );
   }
 
-  // Product not found
+  // Product Not Found
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -190,25 +208,31 @@ function ProductDetails() {
     );
   }
 
-  // Get product images
+  // Get Product Images
   const views = getProductImages(product);
 
   const availableViews = Object.keys(views).filter(function (view) {
     return !!views[view];
   });
 
+  // Get Current Image
   const currentImage =
-    views[selectedView] || views.Front || views.Side || views.Back;
+    views[selectedView] ||
+    views.Front ||
+    views.Side ||
+    views.Back ||
+    product.image ||
+    "";
 
-  // Get brand logo
+  // Get Brand Logo
   const BrandLogo = brandLogos[product.brand];
 
-  // Check wishlist
+  // Check Wishlist
   const isWishlisted = wishlist.some(function (item) {
     return String(item.productId) === String(product.id);
   });
 
-  // Add to cart
+  // Add to Cart
   function handleAddToCart() {
     if (!user) {
       toast.error("Please login to add products to your cart.");
@@ -221,7 +245,7 @@ function ProductDetails() {
     addToCart(product);
   }
 
-  // Add or remove wishlist
+  // Add or Remove Wishlist
   function handleWishlist() {
     if (!user) {
       toast.error("Please login to manage your wishlist.");
@@ -274,7 +298,7 @@ function ProductDetails() {
 
             {/* Image View Buttons */}
 
-            <div className="flex gap-3 mt-5 justify-center">
+            <div className="flex gap-3 mt-5 justify-center flex-wrap">
               {availableViews.map(function (view) {
                 return (
                   <button

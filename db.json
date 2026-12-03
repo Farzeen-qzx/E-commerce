@@ -200,6 +200,19 @@
       "stock": 12,
       "description": "A compact camping backpack with practical storage space for your outdoor essentials. Its lightweight design makes it suitable for short trips, camping and everyday travel.",
       "isDeleted": false
+    },
+    {
+      "name": "qwert",
+      "brand": "Nike",
+      "category": "Camping",
+      "price": 488,
+      "stock": 12,
+      "rating": 3.6,
+      "frontImageKey": "frontTrekBackPack",
+      "sideImageKey": "sideCampLantern",
+      "backImageKey": "backHikeShoe",
+      "description": "sedtfdrvj3drtyth",
+      "id": "Lp1BzFOiH3I"
     }
   ],
   "users": [
