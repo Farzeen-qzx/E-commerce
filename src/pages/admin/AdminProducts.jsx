@@ -587,7 +587,7 @@ function AdminProducts() {
 
                       <td className="p-4">₹{item.price}</td>
 
-                      <td className="p-4">{item.stock}</td>
+                      <td className="p-4">{item.stock==0?"Out of Stock":item.stock}</td>
 
                       <td className="p-4">
                         <div className="flex gap-2">

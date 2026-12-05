@@ -4,17 +4,13 @@ import AdminHeader from "./AdminHeader";
 
 function AdminLayout() {
   return (
-    <div className="min-h-screen flex">
-      {/* Sidebar */}
+    <div className="min-h-screen flex bg-gray-100">
       <AdminSidebar />
 
-      {/* Main Content */}
-      <div className="flex-1">
-        {/* Header */}
+      <div className="flex-1 min-w-0">
         <AdminHeader />
 
-        {/* Current Admin Page */}
-        <main className="p-6">
+        <main className="p-3 sm:p-4 lg:p-6 min-w-0">
           <Outlet />
         </main>
       </div>

@@ -20,19 +20,19 @@ function AdminHeader() {
   }
 
   return (
-    <header className="bg-white shadow px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
+    <header className="bg-white shadow px-3 sm:px-6 lg:px-8 py-4 flex flex-wrap justify-between items-center gap-3 min-w-0">
+      <h1 className="text-lg sm:text-2xl font-bold text-gray-800">
         Admin Panel
       </h1>
 
-      <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-        <span className="text-sm sm:text-base text-gray-600 break-all">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-5 min-w-0">
+        <span className="text-xs sm:text-base text-gray-600 break-all">
           {admin?.email}
         </span>
 
         <button
           onClick={handleLogout}
-          className="bg-red-600 text-white px-4 sm:px-5 py-2 rounded-lg hover:bg-red-700"
+          className="bg-red-600 text-white px-3 sm:px-5 py-2 rounded-lg hover:bg-red-700 text-sm sm:text-base shrink-0"
         >
           Logout
         </button>

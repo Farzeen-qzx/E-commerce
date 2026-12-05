@@ -31,9 +31,44 @@ import AdminProtectedRoute from "./components/admin/AdminProtectedRoute";
 import AdminLayout from "./components/admin/AdminLayout";
 import Footer from "./components/Footer";
 
+import { useDispatch,useSelector } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import { logout } from "./features/auth/authSlice";
+
 function App() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  const dispatch = useDispatch();
+
+
+  const user = useSelector(function (state) {
+    return state.auth.user;
+  });
+
+   const {data:users}=useQuery({
+    queryKey:["users"],
+    queryFn:async ()=>{
+      let users= await axios.get("http://localhost:3000/users")
+      return users.data
+    },
+    refetchInterval:5000,
+    enabled:!!user
+   })
+
+   let currentUser=users?.find((u)=>u?.id==user?.id)
+
+ 
+
+   useEffect(()=>{
+    if(currentUser?.isBlocked){
+      dispatch(logout)
+      navigate("/login")
+
+    }
+   },[currentUser])
+
 
   const message = location.state?.toastMessage || "";
 

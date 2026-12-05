@@ -200,19 +200,6 @@
       "stock": 12,
       "description": "A compact camping backpack with practical storage space for your outdoor essentials. Its lightweight design makes it suitable for short trips, camping and everyday travel.",
       "isDeleted": false
-    },
-    {
-      "name": "qwert",
-      "brand": "Nike",
-      "category": "Camping",
-      "price": 488,
-      "stock": 12,
-      "rating": 3.6,
-      "frontImageKey": "frontTrekBackPack",
-      "sideImageKey": "sideCampLantern",
-      "backImageKey": "backHikeShoe",
-      "description": "sedtfdrvj3drtyth",
-      "id": "Lp1BzFOiH3I"
     }
   ],
   "users": [
@@ -229,7 +216,8 @@
       "fullName": "arun",
       "email": "arun@gmail.com",
       "password": "Arun@123",
-      "id": "sWIkmrkf38o"
+      "id": "sWIkmrkf38o",
+      "isBlocked": false
     },
     {
       "fullName": "Ramu",
@@ -612,10 +600,73 @@
       "status": "Pending",
       "createdAt": "2026-12-01T09:17:59.406Z",
       "id": "fkQA5Mn7yHw"
+    },
+    {
+      "userId": "0q9K49Cf3IA",
+      "customer": {
+        "fullName": "Farzeen",
+        "email": "farzeenqzx@gmail.com",
+        "phone": "8086736116",
+        "address": "mathuraa beauty center and academy\n1-184, Ramayalam Veedhi\nPrakash Rao Peta, uttarpraddesh",
+        "paymentMethod": "cod"
+      },
+      "products": [
+        {
+          "userId": "0q9K49Cf3IA",
+          "productId": "4",
+          "name": "Comfort Camping Mattress",
+          "category": "Camping",
+          "price": 1899,
+          "rating": 4.6,
+          "frontImageKey": "frontCampmattress",
+          "sideImageKey": "sideCampmattress",
+          "backImageKey": "backCampmattress",
+          "image": "/src/assets/frontCampmattress.png",
+          "quantity": 10,
+          "id": "BjF4D-xxSso"
+        }
+      ],
+      "subtotal": 18990,
+      "deliveryCharge": 0,
+      "total": 18990,
+      "status": "Delivered",
+      "createdAt": "2026-12-04T12:01:05.475Z",
+      "id": "l6PsdYignT8"
     }
   ],
   "cart": [],
-  "wishlist": [],
+  "wishlist": [
+    {
+      "userId": "0q9K49Cf3IA",
+      "productId": "14",
+      "name": "Portable Camping Chair",
+      "category": "Camping",
+      "price": 1599,
+      "rating": 4.6,
+      "image": "/src/assets/frontCampchair.png",
+      "id": "3pt1M-htMC4"
+    },
+    {
+      "userId": "0q9K49Cf3IA",
+      "productId": "13",
+      "name": "Trekking Stick",
+      "category": "Trekking",
+      "price": 699,
+      "rating": 4.4,
+      "image": "/src/assets/frontTrekstick.png",
+      "id": "vG6MehDmXCQ"
+    },
+    {
+      "userId": "0q9K49Cf3IA",
+      "productId": "15",
+      "name": "Camping Backpack",
+      "category": "Camping",
+      "price": 749,
+      "rating": 4.5,
+      "image": "/src/assets/frontCampbackpack.png",
+      "id": "Vk-yZp3TNXU"
+    }
+  ],
   "admins": [
     {
       "email": "admin@gmail.com",
